@@ -1,201 +1,101 @@
 # Installation and channel mappings / Instalación y asignaciones
 
+**MOZA Race Relative for iRacing — v1.1.0**
+
+[English](#english) | [Español](#español) | [Channel reference / Referencia de canales](#channel-reference--referencia-de-canales)
+
 ## English
-1. Back up your existing SimHub and AZOM settings. Install SimHub, AZOM and benofficial2's plugin from the links in README; enable both plugins and restart SimHub.
-2. Close MOZA Pit House completely (including the system tray) while using AZOM for dashboard telemetry. Do not change firmware or FFB for this installation.
-3. In SimHub > Devices, select or add your MOZA CS Pro. Use AZOM's wheel files/dashboard upload feature to upload `CS_Pro_Race_Relative_Complete_AZOM.mzdash` and select the dashboard named `CS Pro - Race Relative Complete AZOM`. Enable wheel telemetry if necessary. See [AZOM's guide](https://giant.orth.cc/guides/wheel-files/).
-4. Open Channel mappings for the selected dashboard. Apply the 13 mappings below; keep other channels at their defaults (unless you have an intentional custom configuration). For a property, use the pencil; for a formula use f(x) and choose NCalc or JavaScript as marked. Paste the JS body without the `js:` storage prefix into the JavaScript editor (not the setup/pre-expression box). Save each mapping. See [AZOM formula mapping docs](https://github.com/giantorth/AZOM/blob/main/docs/ncalc-channel-mapping.md).
-5. The included JSON is a reference for the 13 mappings only, NOT an importable SimHub device profile or a replacement for the AZOM settings file. Never overwrite your settings with it.
-6. In iRacing test speed and gear while moving, complete two valid timed laps, check relative gaps with nearby opponents, and verify TC/ABS/BB in the Ferrari and Overtake in the SF23. Other flags and states require the corresponding race conditions. If SimHub shows live values but the wheel does not, confirm the selected layout and telemetry, switch layouts, and restart SimHub with Pit House closed. Do not reset unrelated settings.
-7. Some channel names (OvertakeActivationDistance, FrontARB, RearARB, TimeGapPlaceAhead/Behind) are deliberately reused to transport custom values. Do not change them to their conventional meanings for this layout. Timing channels BestLapTime and LastLapTime use AZOM defaults in the author's saved configuration. Check their live values if needed rather than adding speculative formulas. Save your own configuration once validated.
+
+### Requirements
+
+- Windows and iRacing.
+- [SimHub](https://www.simhubdash.com/download-2/).
+- [AZOM 2.0](https://github.com/giantorth/AZOM/releases), using a build that supports importing custom channels. The author's tests used a compatible 2.0 Alpha build; earlier Alpha builds may reject custom channels.
+- [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays/releases), installed and enabled in SimHub. Required for relative gaps, car capabilities and Push to Pass timer data.
+- MOZA CS Pro (tested). KS Pro and Mustang GTD have a matching display format but have not been physically tested by the author.
+
+### Install v1.1.0
+
+1. Back up your existing SimHub and AZOM settings. Install or enable the required plugins and restart SimHub.
+2. Download `MOZA_Race_Relative_v1.1.0.azomdash` from the [v1.1.0 release](https://github.com/SergiBaucells/MOZA-Race-Relative-for-iRacing/releases/tag/v1.1.0). Do not extract the package.
+3. Close MOZA Pit House completely, including its system tray process, before using AZOM for dashboard telemetry.
+4. Open **SimHub → Devices → MOZA CS Pro → Configuration → Dashboard** (or the equivalent supported device).
+5. Click **Import dashboard/panel**, select the `.azomdash` package and verify that the import dialog lists 11 mappings, including the six custom channels below. Leave **Upload to device after import** enabled and confirm.
+6. Select **MOZA Race Relative for iRacing** and enable telemetry. In the **Files** tab, refresh the wheel dashboard list if necessary and verify that the dashboard is enabled.
+7. Verify that the six custom channels have assignments in the dashboard's channel mapping list. The package supplies these mappings automatically; no manual setup is required on a compatible build. Speed and gear use AZOM's default mappings.
+8. Start iRacing and verify live telemetry. No firmware changes or FFB resets are needed for this installation.
+
+### Validation and troubleshooting
+
+- Verify speed and gear while moving, position and lap counts, delta and lap times. Complete valid timed laps and use a session with nearby opponents to test the relative indicators.
+- With the Ferrari 296 GT3, check TC, ABS and Brake Bias, including the temporary highlights when settings change. With the Super Formula SF23, check TC/ABS availability, Brake Bias and Overtake status, timer and cooldown.
+- If custom channels are rejected during import, check your AZOM build supports them. Update to a compatible build before retrying.
+- If relatives or car settings are missing, confirm the required benofficial2 plugin is enabled and provides live properties. Check the selected dashboard and the per-dashboard mappings; do not overwrite global channel defaults.
+- If uploading reaches 100% but the dashboard remains in `enabling...` or mappings are blank, confirm you are using the corrected official package. Restart SimHub and the wheel with Pit House closed. An upload reaching 100% does not alone establish that the dashboard is active. If the problem persists, report it with the AZOM build, device model and screenshots; do not reset the device or unrelated settings.
+- The corrected package was tested after a clean dashboard installation and after restarting SimHub and the wheel on the author's own setup. Independent installations and other physical displays remain unverified. DRS and other condition-dependent warnings have not been exhaustively tested.
+
+### Older AZOM versions
+
+The [v1.0.0 release](https://github.com/SergiBaucells/MOZA-Race-Relative-for-iRacing/releases/tag/v1.0.0) retains the legacy manual installation workflow. Its mappings are not interchangeable with v1.1.0.
 
 ## Español
-1. Haz una copia de seguridad de SimHub y AZOM. Instala SimHub, AZOM y el plugin de benofficial2 desde los enlaces del README; habilita ambos plugins y reinicia SimHub.
-2. Cierra completamente MOZA Pit House (también en la bandeja del sistema) al utilizar AZOM para la telemetría de pantalla. No cambies firmware ni FFB para instalar este dashboard.
-3. En SimHub > Devices selecciona o añade tu MOZA CS Pro. Usa la función de archivos/carga de dashboards de AZOM para cargar `CS_Pro_Race_Relative_Complete_AZOM.mzdash` y selecciona `CS Pro - Race Relative Complete AZOM`. Activa la telemetría del volante si es necesario. Consulta la [guía de AZOM](https://giant.orth.cc/guides/wheel-files/).
-4. Abre Channel mappings del dashboard seleccionado. Aplica las 13 asignaciones de abajo y conserva los valores predeterminados en los demás canales (salvo configuraciones intencionadas). Para propiedades usa el lápiz; para fórmulas usa f(x) y elige NCalc o JavaScript según se indique. Pega el cuerpo de JS sin el prefijo de almacenamiento `js:` en el editor de JavaScript, no en el bloque de preparación. Guarda cada cambio. Consulta la [documentación de fórmulas de AZOM](https://github.com/giantorth/AZOM/blob/main/docs/ncalc-channel-mapping.md).
-5. El JSON incluido es únicamente una referencia de las 13 asignaciones, NO un perfil importable de SimHub ni un reemplazo de los ajustes de AZOM. Nunca sobrescribas tu configuración con él.
-6. En iRacing comprueba velocidad y marcha en movimiento, completa dos vueltas válidas cronometradas, verifica los relativos con rivales cerca y prueba TC/ABS/BB en el Ferrari y Overtake en el SF23. Las banderas y otros estados requieren las condiciones correspondientes. Si SimHub recibe los valores pero no se ven en el volante, comprueba el dashboard y la telemetría seleccionados, cambia de pantalla y reinicia SimHub con Pit House cerrado. No restablezcas otros ajustes.
-7. Algunos canales (OvertakeActivationDistance, FrontARB, RearARB, TimeGapPlaceAhead/Behind) se reutilizan deliberadamente para transportar valores personalizados. No los cambies a su significado convencional para este diseño. BestLapTime y LastLapTime utilizan las asignaciones predeterminadas de AZOM en la configuración guardada del autor. Si es necesario, comprueba sus valores en directo antes de añadir fórmulas. Guarda tu configuración cuando esté validada.
 
-## Exact mappings / Asignaciones exactas
-The channel IDs below have the prefix `v1/gameData/` in AZOM. / Los identificadores de abajo tienen el prefijo `v1/gameData/` en AZOM.
+### Requisitos
 
-### OvertakeActive — Property / Propiedad
+- Windows e iRacing.
+- [SimHub](https://www.simhubdash.com/download-2/).
+- [AZOM 2.0](https://github.com/giantorth/AZOM/releases), en una compilación que permita importar canales personalizados. Las pruebas del autor se realizaron con una Alpha 2.0 compatible; las Alpha anteriores pueden rechazarlos.
+- [benofficial2's Official Overlays](https://github.com/fixfactory/bo2-official-overlays/releases), instalado y habilitado en SimHub. Necesario para los relativos, las capacidades del coche y los temporizadores de Push to Pass.
+- MOZA CS Pro (probado). KS Pro y Mustang GTD comparten el formato de pantalla, pero el autor no los ha probado físicamente.
 
-```text
-DataCorePlugin.GameRawData.Telemetry.PlayerP2P_Status
-```
+### Instalar la v1.1.0
 
-### TimeGapCarAhead — NCalc
+1. Haz una copia de seguridad de tus ajustes de SimHub y AZOM. Instala o habilita los plugins necesarios y reinicia SimHub.
+2. Descarga `MOZA_Race_Relative_v1.1.0.azomdash` desde la [release v1.1.0](https://github.com/SergiBaucells/MOZA-Race-Relative-for-iRacing/releases/tag/v1.1.0). No descomprimas el paquete.
+3. Cierra completamente MOZA Pit House, también en la bandeja del sistema, antes de utilizar AZOM para la telemetría del tablero.
+4. Entra en **SimHub → Devices → MOZA CS Pro → Configuración → Tablero** (o el dispositivo compatible correspondiente).
+5. Pulsa **Importar panel**, selecciona el paquete `.azomdash` y comprueba que la ventana de importación muestra 11 asignaciones, incluidos los seis canales personalizados de abajo. Deja marcada la opción **Subir al dispositivo después de importar** y confirma.
+6. Selecciona **MOZA Race Relative for iRacing** y activa la telemetría. En **Archivos**, actualiza la lista de tableros del volante si es necesario y comprueba que el dashboard está habilitado.
+7. Verifica que los seis canales personalizados tienen asignaciones en la lista de canales del tablero. El paquete incluye estas asignaciones automáticamente; no es necesario configurarlas manualmente en una compilación compatible. La velocidad y la marcha utilizan las asignaciones predeterminadas de AZOM.
+8. Inicia iRacing y comprueba la telemetría en tiempo real. No es necesario cambiar el firmware ni restablecer el FFB.
 
-```text
-if([benofficial2.Relative.Ahead00.RowVisible],abs([benofficial2.Relative.Ahead00.GapToPlayer]),0)
-```
+### Validación y solución de problemas
 
-### TimeGapCarBehind — NCalc
+- Comprueba velocidad y marcha en movimiento, posición, vueltas, delta y tiempos. Completa vueltas válidas cronometradas y utiliza una sesión con rivales cercanos para verificar los relativos.
+- Con el Ferrari 296 GT3, comprueba TC, ABS y Brake Bias, incluido el resaltado temporal al modificar los ajustes. Con el Super Formula SF23, verifica la disponibilidad de TC/ABS, Brake Bias y el estado, temporizador y cooldown del Overtake.
+- Si los canales personalizados se rechazan durante la importación, comprueba que tu compilación de AZOM los admite. Actualiza a una compilación compatible antes de volver a intentarlo.
+- Si faltan los relativos o los ajustes del coche, comprueba que el plugin de benofficial2 está habilitado y proporciona propiedades en tiempo real. Revisa el tablero seleccionado y sus asignaciones específicas; no sobrescribas los valores globales.
+- Si la subida llega al 100 % pero el dashboard se queda en `enabling...` o las asignaciones están vacías, comprueba que utilizas el paquete oficial corregido. Reinicia SimHub y el volante con Pit House cerrado. Una carga al 100 % no garantiza por sí sola la activación del tablero. Si persiste el problema, notifícalo indicando la compilación de AZOM, modelo de dispositivo y capturas; no restablezcas el dispositivo ni otros ajustes.
+- El paquete corregido se ha probado tras una instalación limpia del dashboard y después de reiniciar SimHub y el volante en el equipo del autor. Las instalaciones independientes y otras pantallas físicas siguen pendientes de validación. El DRS y otros avisos dependientes de condiciones específicas no se han probado exhaustivamente.
 
-```text
-if([benofficial2.Relative.Behind00.RowVisible],abs([benofficial2.Relative.Behind00.GapToPlayer]),0)
-```
+### Versiones anteriores de AZOM
 
-### RedFlag — Property / Propiedad
+La [release v1.0.0](https://github.com/SergiBaucells/MOZA-Race-Relative-for-iRacing/releases/tag/v1.0.0) conserva el procedimiento antiguo de instalación manual. Sus asignaciones no son intercambiables con las de la v1.1.0.
 
-```text
-DataCorePlugin.GameData.Flag_Red
-```
+## Channel reference / Referencia de canales
 
-### WaterTempWarning — NCalc
+[ChannelMappings.json](ChannelMappings.json) contains the exact 11 exported mappings, with the `v1/gameData/` prefix. It is a technical reference, **not an importable device profile**. Do not replace your AZOM settings with it. Install using the `.azomdash` file instead. All computed channel mappings use NCalc; the dashboard's internal rendering expressions are separate from these mappings.
 
-```text
-if([DataCorePlugin.GameRawData.Telemetry.EngineWarnings] % 2 == 1,1,0)
-```
+[ChannelMappings.json](ChannelMappings.json) contiene las 11 asignaciones exportadas exactas, con el prefijo `v1/gameData/`. Es una referencia técnica, **no un perfil importable del dispositivo**. No sustituyas los ajustes de AZOM con este archivo. Instala mediante el `.azomdash`. Todas las fórmulas de asignación utilizan NCalc; las expresiones internas de representación del tablero son independientes.
 
-### TimeGapPlaceAhead — JavaScript
+| Channel ID (suffix) | Type / Tipo | Purpose / Función |
+| --- | --- | --- |
+| `CarSettingsMask` | NCalc · Custom | Car capabilities and temporary setting highlights / Capacidades del coche y resaltado temporal |
+| `OvertakeCooldown` | NCalc · Custom | Push to Pass cooldown / Tiempo de recuperación |
+| `OvertakeTimeRemaining` | NCalc · Custom | Push to Pass time remaining / Tiempo restante |
+| `RaceOvertakeActive` | Property · Custom | Push to Pass status / Estado del Overtake |
+| `RaceRelativeAheadTrend` | NCalc · Custom | Ahead gap trend / Tendencia del relativo delantero |
+| `RaceRelativeBehindTrend` | NCalc · Custom | Behind gap trend / Tendencia del relativo trasero |
+| `DrsState` | NCalc | DRS status / Estado del DRS (shown as Drs in AZOM) |
+| `RedFlag` | Property | Red flag / Bandera roja |
+| `TimeGapCarAhead` | NCalc | Ahead gap / Relativo delantero |
+| `TimeGapCarBehind` | NCalc | Behind gap / Relativo trasero |
+| `WaterTempWarning` | NCalc | Engine temperature warning / Aviso de temperatura (shown as WaterTemperatureWarning in AZOM) |
 
-```javascript
-var v = $prop("benofficial2.Relative.Ahead00.GapToPlayer");
-var g = Math.abs(Number(v));
-var id = String($prop("benofficial2.Relative.Ahead00.Number") || "") + "|" + String($prop("benofficial2.Relative.Ahead00.Name") || "");
-var now = Date.now();
+### Encoding / Codificación
 
-if (!$prop("benofficial2.Relative.Ahead00.RowVisible") || v == null || !isFinite(g) || g <= 0 || id === "|") {
-    root.s = null;
-    return 0;
-}
+- Relative trends / Tendencias de relativos: `0` neutral, `1` CLOSING, `2` OPENING. The formulas use a 1,200 ms minimum/maximum window and a 0.08 s threshold / Las fórmulas usan una ventana de mínimos y máximos de 1.200 ms y un umbral de 0,08 s. This differs from the original JavaScript sampling and reset logic / No es una reproducción exacta del muestreo y reinicio del JavaScript original.
+- `CarSettingsMask`: bit values / valores de bits `1` TC, `2` ABS, `4` ERS, `16` TC changed / modificado, `32` ABS changed / modificado, `64` Brake Bias changed / modificado, `128` valid mask / máscara activa. The change highlights use `changed(2500, ...)` / Los resaltados utilizan `changed(2500, ...)`.
+- `SpeedKmh`, `Gear`, `BestLapTime` and `LastLapTime` use AZOM defaults / utilizan valores predeterminados de AZOM.
 
-var s = root.s;
-
-if (!s || s.id !== id || now < s.t || now - s.t > 5000) {
-    root.s = {id:id, g:g, t:now, d:0};
-    return 0;
-}
-
-if (now - s.t >= 1200) {
-    var diff = g - s.g;
-    s.d = diff < -0.08 ? 1 : diff > 0.08 ? 2 : 0;
-    s.g = g;
-    s.t = now;
-}
-
-return s.d;
-```
-
-### TimeGapPlaceBehind — JavaScript
-
-```javascript
-var v = $prop("benofficial2.Relative.Behind00.GapToPlayer");
-var g = Math.abs(Number(v));
-var id = String($prop("benofficial2.Relative.Behind00.Number") || "") + "|" + String($prop("benofficial2.Relative.Behind00.Name") || "");
-var now = Date.now();
-
-if (!$prop("benofficial2.Relative.Behind00.RowVisible") || v == null || !isFinite(g) || g <= 0 || id === "|") {
-    root.s = null;
-    return 0;
-}
-
-var s = root.s;
-
-if (!s || s.id !== id || now < s.t || now - s.t > 5000) {
-    root.s = {id:id, g:g, t:now, d:0};
-    return 0;
-}
-
-if (now - s.t >= 1200) {
-    var diff = g - s.g;
-    s.d = diff < -0.08 ? 1 : diff > 0.08 ? 2 : 0;
-    s.g = g;
-    s.t = now;
-}
-
-return s.d;
-```
-
-### OvertakeActivationDistance — JavaScript
-
-```javascript
-var p = function(n) { return $prop(n); };
-var car = String(p("DataCorePlugin.GameData.CarModel") || "");
-var session = String(p("DataCorePlugin.GameRawData.Telemetry.SessionNum"));
-var key = car + "|" + session;
-var t = Date.now();
-
-if (!car) {
-    root.s = null;
-    return 0;
-}
-
-var tc = !!p("benofficial2.Car.HasTC");
-var ab = !!p("benofficial2.Car.HasABS");
-var er = !!p("benofficial2.Car.HasErs");
-
-var vals = [
-    p("DataCorePlugin.GameData.TCLevel"),
-    p("DataCorePlugin.GameData.ABSLevel"),
-    p("DataCorePlugin.GameData.BrakeBias")
-];
-
-var valid = [tc, ab, true];
-var s = root.s;
-
-if (!s || s.key !== key || t < s.t || t - s.t > 5000) {
-    s = root.s = {
-        key:key, t:t,
-        v:[null,null,null],
-        until:[0,0,0]
-    };
-}
-
-var m = 128 + (tc ? 1 : 0) + (ab ? 2 : 0) + (er ? 4 : 0);
-
-for (var i = 0; i < 3; i++) {
-    var n = Number(vals[i]);
-
-    if (!valid[i] || vals[i] == null || !isFinite(n)) {
-        s.v[i] = null;
-        s.until[i] = 0;
-        continue;
-    }
-
-    if (s.v[i] !== null && Math.abs(n - s.v[i]) > 0.005)
-        s.until[i] = t + 2500;
-
-    s.v[i] = n;
-
-    if (t < s.until[i])
-        m += 16 * Math.pow(2,i);
-}
-
-s.t = t;
-return m;
-```
-
-### FrontARB — NCalc
-
-```text
-if([benofficial2.Car.HasPushToPassTimer] and [benofficial2.PushToPass.TimeLeft] > 0 and [benofficial2.PushToPass.TimeLeft] < 999,[benofficial2.PushToPass.TimeLeft],0)
-```
-
-### RearARB — NCalc
-
-```text
-if([benofficial2.Car.HasPushToPassCooldown] and [benofficial2.PushToPass.Cooldown] > 0 and [benofficial2.PushToPass.Cooldown] < 999,[benofficial2.PushToPass.Cooldown],0)
-```
-
-### DrsState — NCalc
-
-```text
-if([DataCorePlugin.GameData.DRSOpenPercent] > 0,1,if([DataCorePlugin.GameData.DRSEnabled],1,0))
-```
-
-### SpeedKmh — Property / Propiedad
-
-```text
-DataCorePlugin.GameData.SpeedKmh
-```
-
-### Gear — Property / Propiedad
-
-```text
-DataCorePlugin.GameData.Gear
-```
+See also / Consulta también: [AZOM formula mapping documentation](https://github.com/giantorth/AZOM/blob/main/docs/ncalc-channel-mapping.md).
