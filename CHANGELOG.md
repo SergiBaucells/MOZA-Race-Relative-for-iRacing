@@ -1,6 +1,6 @@
 # Changelog / Historial de cambios
 
-## v1.1.0 — Release pending / Publicación pendiente
+## v1.1.0 — 2026-12-11
 
 ### English
 
